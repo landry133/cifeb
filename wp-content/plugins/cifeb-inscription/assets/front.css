@@ -1,0 +1,43 @@
+.cifeb-ins-box{max-width:1080px;margin:20px auto;padding:26px 30px;box-sizing:border-box;background:#fff;border:1px solid #e3e8f0;border-top:5px solid #0b2a6b;border-radius:8px;box-shadow:0 6px 24px rgba(27,63,148,.08)}
+.cifeb-ins-title{margin:0 0 18px;color:#0b2a6b;font-size:24px}
+.cifeb-ins-dl{margin:-8px 0 16px!important}
+.cifeb-ins-dl a{display:inline-block;color:#0b2a6b;font-weight:600;text-decoration:none;border:1px solid #c9d2e0;border-radius:6px;padding:7px 14px;background:#f4f7fc;transition:background .2s,transform .2s}
+.cifeb-ins-dl a:hover{background:#e3ebf9;transform:translateY(-2px)}
+.cifeb-ins-fs{border:0;margin:0 0 22px;padding:0;min-width:0}
+.cifeb-ins-fs legend{display:block;width:100%;background:#0b2a6b;color:#fff;font-weight:700;letter-spacing:.03em;text-transform:uppercase;font-size:14px;padding:8px 14px;border-radius:4px;margin-bottom:14px}
+.cifeb-ins-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px}
+.cifeb-ins-form p{margin:0}
+.cifeb-ins-span2{grid-column:span 2}
+.cifeb-ins-span3{grid-column:1/-1}
+.cifeb-ins-form label{display:block;font-weight:600;font-size:14px;margin-bottom:4px;color:#222}
+.cifeb-ins-form .req{color:#c8102e}
+.cifeb-ins-form input[type=text],.cifeb-ins-form input[type=email],.cifeb-ins-form input[type=tel],.cifeb-ins-form textarea{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #c9d2e0;border-radius:6px;font-size:14px;background:#fafbfd;height:auto;font-family:inherit}
+.cifeb-ins-form textarea{resize:vertical}
+.cifeb-ins-form input:focus,.cifeb-ins-form textarea:focus{outline:none;border-color:#0b2a6b;box-shadow:0 0 0 3px rgba(27,63,148,.15)}
+.cifeb-ins-form .cifeb-ins-invalid{border-color:#c8102e!important}
+.cifeb-ins-err{display:block;color:#c8102e;font-size:13px;margin-top:4px}
+.cifeb-ins-hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+/* Conditions */
+.cifeb-ins-cond{margin:6px 0 16px;border:1px solid #d8e0ee;border-radius:8px;padding:16px 18px;background:#f8fafd}
+.cifeb-ins-cond-title{margin:0 0 10px;text-align:center;color:#1a56a3;font-size:16px;font-weight:700}
+.cifeb-ins-cond-scroll{max-height:300px;overflow:auto;padding-right:8px;background:#fff;border:1px solid #e3e8f0;border-radius:6px;padding:12px 14px}
+.cifeb-ins-cond-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.cifeb-ins-cond .ci-h{color:#1a56a3;font-size:14px;margin:12px 0 4px;font-weight:700}
+.cifeb-ins-cond .ci-sh{color:#1a56a3;font-size:13px;margin:8px 0 2px 12px;font-weight:700}
+.cifeb-ins-cond .ci-p{margin:0 0 8px;font-size:13px;line-height:1.5;color:#333}
+.cifeb-ins-cond .ci-pb{font-weight:700}
+.cifeb-ins-cond .ci-ul{margin:0 0 8px 18px;padding:0;font-size:13px;line-height:1.5;color:#333}
+.cifeb-ins-sub{text-decoration:underline}
+.cifeb-ins-pay{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}
+.cifeb-ins-pay label{font-weight:600;font-size:13.5px;margin:0;display:flex;gap:8px;align-items:flex-start}
+.cifeb-ins-terms label{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.cifeb-ins-terms input{margin-top:4px}
+.cifeb-ins-actions{margin-top:12px!important;text-align:right}
+.cifeb-ins-btn{background:#c8102e;color:#fff;border:0;border-radius:6px;padding:13px 30px;font-size:16px;font-weight:700;cursor:pointer;transition:background .2s,transform .2s}
+.cifeb-ins-btn:hover{background:#a50d26;transform:translateY(-2px)}
+.cifeb-ins-btn[disabled]{opacity:.6;cursor:wait;transform:none}
+.cifeb-ins-msg{display:none;margin-top:14px;padding:12px 14px;border-radius:6px;font-size:15px}
+.cifeb-ins-msg.ok{display:block;background:#e8f6ec;color:#17692f;border:1px solid #b7e2c3}
+.cifeb-ins-msg.ko{display:block;background:#fdecee;color:#a50d26;border:1px solid #f4c0c7}
+@media(max-width:900px){.cifeb-ins-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cifeb-ins-span3{grid-column:1/-1}.cifeb-ins-cond-cols{grid-template-columns:1fr}}
+@media(max-width:560px){.cifeb-ins-box{padding:18px 14px}.cifeb-ins-grid{grid-template-columns:1fr}.cifeb-ins-span2,.cifeb-ins-span3{grid-column:auto}.cifeb-ins-btn{width:100%}.cifeb-ins-actions{text-align:center}}

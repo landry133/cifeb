@@ -1,0 +1,20 @@
+.cifeb-wa{position:fixed;bottom:22px;z-index:99980;display:flex;align-items:center;gap:0;text-decoration:none!important;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.cifeb-wa-right{right:22px}
+.cifeb-wa-left{left:22px;flex-direction:row-reverse}
+.cifeb-wa-icon{position:relative;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .25s,background .25s}
+.cifeb-wa-icon::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;opacity:.55;z-index:-1;animation:cifeb-wa-pulse 2.2s ease-out infinite}
+.cifeb-wa:hover .cifeb-wa-icon,.cifeb-wa:focus-visible .cifeb-wa-icon{transform:scale(1.08);background:#1ebe5b}
+.cifeb-wa-label{background:#fff;color:#1b2a3a;font-size:14px;font-weight:600;padding:9px 14px;border-radius:22px;box-shadow:0 4px 14px rgba(0,0,0,.18);white-space:nowrap;opacity:0;transform:translateX(8px);pointer-events:none;transition:opacity .25s,transform .25s;margin:0 12px}
+.cifeb-wa-left .cifeb-wa-label{transform:translateX(-8px)}
+.cifeb-wa:hover .cifeb-wa-label,.cifeb-wa:focus-visible .cifeb-wa-label{opacity:1;transform:none}
+.cifeb-wa-label:empty{display:none}
+@keyframes cifeb-wa-pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.7);opacity:0}}
+@media(max-width:600px){
+ .cifeb-wa{bottom:16px}
+ .cifeb-wa-right{right:14px}
+ .cifeb-wa-left{left:14px}
+ .cifeb-wa-icon{width:54px;height:54px}
+ .cifeb-wa-label{display:none}
+}
+@media (prefers-reduced-motion:reduce){.cifeb-wa-icon::before{animation:none;opacity:0}}
+@media print{.cifeb-wa{display:none}}

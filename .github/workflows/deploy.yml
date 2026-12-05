@@ -1,0 +1,71 @@
+name: Déploiement cifeb.net
+
+# Chaque push sur la branche main envoie les thèmes et plugins sur le serveur LWS.
+# Lancement manuel possible depuis l'onglet « Actions » de GitHub.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SSH_HOST: cifeb.net
+      SSH_PORT: 22
+      SSH_USER: cifeb1704387
+      DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Vérifier la configuration
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          if [ -z "$DEPLOY_PATH" ]; then
+            echo "::error::Secret DEPLOY_PATH manquant (dossier du site sur le serveur, ex. /home/xxx/htdocs)."
+            exit 1
+          fi
+          if [ -z "$SSH_PRIVATE_KEY" ]; then
+            echo "::error::Secret SSH_PRIVATE_KEY manquant."
+            exit 1
+          fi
+
+      - name: Préparer la clé SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Vérifier le dossier du site sur le serveur
+        run: |
+          ssh -i ~/.ssh/id_deploy -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" \
+            "test -f '$DEPLOY_PATH/wp-config.php' || { echo 'wp-config.php introuvable dans $DEPLOY_PATH'; exit 1; }"
+
+      - name: Envoyer thèmes et plugins
+        # Sans --delete : un fichier présent uniquement sur le serveur n'est jamais supprimé.
+        run: |
+          for dir in themes plugins; do
+            rsync -rlz --checksum --omit-dir-times --no-perms \
+              --exclude '*.zip' --exclude '*.log' \
+              --exclude 'All-In-One-WP-Migration-With-Import-master/storage/' \
+              -e "ssh -i ~/.ssh/id_deploy -p $SSH_PORT" \
+              "wp-content/$dir/" "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/wp-content/$dir/"
+          done
+
+      - name: Vider le cache WP Fastest Cache
+        run: |
+          ssh -i ~/.ssh/id_deploy -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" \
+            "rm -rf '$DEPLOY_PATH/wp-content/cache/all' '$DEPLOY_PATH/wp-content/cache/wpfc-minified'"
+
+      - name: Nettoyer la clé
+        if: always()
+        run: rm -f ~/.ssh/id_deploy

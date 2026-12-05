@@ -1,0 +1,27 @@
+# Dépôt CIFEB : seuls les thèmes et les plugins sont versionnés et déployés.
+# Le cœur WordPress, wp-config.php (mots de passe), les médias (uploads),
+# le cache et les sauvegardes restent hors de Git.
+
+# Tout ignorer par défaut…
+/*
+!/.gitignore
+!/.github/
+!/README.md
+
+# …sauf wp-content/themes et wp-content/plugins
+!/wp-content/
+/wp-content/*
+!/wp-content/themes/
+!/wp-content/plugins/
+
+# Exclusions à l'intérieur des thèmes et plugins
+/wp-content/themes/*.zip
+/wp-content/plugins/*.zip
+/wp-content/plugins/All-In-One-WP-Migration-With-Import-master/storage/*
+!/wp-content/plugins/All-In-One-WP-Migration-With-Import-master/storage/index.php
+*.log
+*.wpress
+*.sql
+.env
+.DS_Store
+Thumbs.db

@@ -1,0 +1,62 @@
+.cifeb-eva-box{max-width:1000px;margin:20px auto;padding:26px 30px;box-sizing:border-box;background:#fff;border:1px solid #e3e8f0;border-top:5px solid #e8590c;border-radius:8px;box-shadow:0 6px 24px rgba(27,63,148,.08)}
+.cifeb-eva-title{margin:0 0 6px;color:#e8590c;font-size:24px;letter-spacing:.08em;text-transform:uppercase}
+.cifeb-eva-intro{margin:0 0 18px;color:#555}
+.cifeb-eva-fs{border:0;margin:0 0 22px;padding:0;min-width:0}
+.cifeb-eva-fs legend{display:block;width:100%;background:#0b2a6b;color:#fff;font-weight:700;font-size:14px;letter-spacing:.03em;text-transform:uppercase;padding:8px 14px;border-radius:4px;margin-bottom:12px}
+.cifeb-eva-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px}
+.cifeb-eva-span2{grid-column:span 2}
+.cifeb-eva-span3{grid-column:1/-1}
+.cifeb-eva-form p{margin:0}
+.cifeb-eva-form label{display:block;font-weight:600;font-size:14px;margin-bottom:4px;color:#222}
+.cifeb-eva-form label em{font-weight:400;color:#777}
+.cifeb-eva-form .req{color:#c8102e}
+.cifeb-eva-form input[type=text],.cifeb-eva-form input[type=email],.cifeb-eva-form input[type=date],.cifeb-eva-form textarea{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #c9d2e0;border-radius:6px;font-size:14px;background:#fafbfd;height:auto;font-family:inherit}
+.cifeb-eva-form textarea{resize:vertical}
+.cifeb-eva-form input:focus,.cifeb-eva-form textarea:focus{outline:none;border-color:#0b2a6b;box-shadow:0 0 0 3px rgba(27,63,148,.15)}
+.cifeb-eva-hint{color:#555;margin:0 0 6px!important;font-size:14px}
+.cifeb-eva-legend{margin:0 0 10px!important;font-style:italic;color:#444;font-size:13.5px}
+.cifeb-eva-legend b{font-style:normal;color:#0b2a6b}
+.cifeb-eva-reasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.cifeb-eva-reasons label{display:flex;gap:10px;align-items:flex-start;font-weight:500;background:#f4f7fc;border:1px solid #e1e8f4;border-radius:6px;padding:10px 12px;margin:0;cursor:pointer;transition:background .2s,border-color .2s}
+.cifeb-eva-reasons label:hover{background:#eaf0fb;border-color:#b9c9e8}
+.cifeb-eva-reasons input{margin-top:3px}
+.cifeb-eva-rows{display:flex;flex-direction:column;border:1px solid #e3e8f0;border-radius:6px;overflow:hidden}
+.cifeb-eva-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 14px;background:#fff}
+.cifeb-eva-row:nth-child(even){background:#f6f8fc}
+.cifeb-eva-row .q{flex:1;font-size:14.5px;color:#222}
+.cifeb-eva-row .q small{display:block;color:#777;font-size:12px;margin-top:2px}
+.cifeb-eva-row.cifeb-eva-bad{background:#fdecee!important;outline:1px solid #f4c0c7}
+.cifeb-eva-row-overall{border:1px solid #e3e8f0;border-radius:6px;margin-bottom:12px;flex-wrap:wrap}
+.cifeb-eva-scale{display:flex;gap:6px;flex:0 0 auto}
+.cifeb-eva-scale label{margin:0!important;cursor:pointer}
+.cifeb-eva-scale input{position:absolute;opacity:0;pointer-events:none}
+.cifeb-eva-scale span{display:flex;align-items:center;justify-content:center;width:42px;height:38px;border:1px solid #c9d2e0;border-radius:6px;background:#fff;font-weight:700;color:#0b2a6b;transition:all .2s}
+.cifeb-eva-scale label:hover span{border-color:#0b2a6b;background:#eaf0fb;transform:translateY(-2px)}
+.cifeb-eva-scale input:checked+span{background:#0b2a6b;border-color:#0b2a6b;color:#fff;box-shadow:0 4px 10px rgba(11,42,107,.35)}
+.cifeb-eva-scale input:focus-visible+span{outline:2px solid #e8590c;outline-offset:2px}
+.cifeb-eva-row-overall .cifeb-eva-scale{flex-wrap:wrap}
+.cifeb-eva-row-overall .cifeb-eva-scale span{width:38px}
+.cifeb-eva-fs .cifeb-eva-field{margin-top:12px!important}
+.cifeb-eva-err{display:block;color:#c8102e;font-size:13px;margin-top:4px}
+.cifeb-eva-invalid{border-color:#c8102e!important}
+.cifeb-eva-hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.cifeb-eva-terms label{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.cifeb-eva-terms input{margin-top:4px}
+.cifeb-eva-actions{margin-top:12px!important;text-align:right}
+.cifeb-eva-btn{background:#c8102e;color:#fff;border:0;border-radius:6px;padding:13px 30px;font-size:16px;font-weight:700;cursor:pointer;transition:background .2s,transform .2s}
+.cifeb-eva-btn:hover{background:#a50d26;transform:translateY(-2px)}
+.cifeb-eva-btn[disabled]{opacity:.6;cursor:wait;transform:none}
+.cifeb-eva-msg{display:none;margin-top:14px;padding:12px 14px;border-radius:6px;font-size:15px}
+.cifeb-eva-msg.ok{display:block;background:#e8f6ec;color:#17692f;border:1px solid #b7e2c3}
+.cifeb-eva-msg.ko{display:block;background:#fdecee;color:#a50d26;border:1px solid #f4c0c7}
+@media(max-width:900px){.cifeb-eva-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cifeb-eva-reasons{grid-template-columns:1fr}}
+@media(max-width:640px){
+ .cifeb-eva-box{padding:18px 14px}
+ .cifeb-eva-grid{grid-template-columns:1fr}.cifeb-eva-span2{grid-column:auto}
+ .cifeb-eva-row{flex-direction:column;align-items:stretch;gap:8px}
+ .cifeb-eva-scale{justify-content:space-between}
+ .cifeb-eva-scale label{flex:1}
+ .cifeb-eva-scale span{width:100%}
+ .cifeb-eva-row-overall .cifeb-eva-scale label{flex:0 0 calc(100%/6 - 6px)}
+ .cifeb-eva-btn{width:100%}.cifeb-eva-actions{text-align:center}
+}
