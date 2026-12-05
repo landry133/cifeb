@@ -50,10 +50,11 @@ jobs:
           ssh -i ~/.ssh/id_deploy -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" \
             "test -f '$DEPLOY_PATH/wp-config.php' || { echo 'wp-config.php introuvable dans $DEPLOY_PATH'; exit 1; }"
 
-      - name: Envoyer thèmes et plugins
-        # Sans --delete : un fichier présent uniquement sur le serveur n'est jamais supprimé.
+      - name: Envoyer thèmes, plugins et médiathèque
+        # Sans --delete : un fichier présent uniquement sur le serveur n'est jamais supprimé
+        # (ex. images téléversées directement en ligne, dossiers d'inscriptions).
         run: |
-          for dir in themes plugins; do
+          for dir in themes plugins uploads; do
             rsync -rlz --checksum --omit-dir-times --no-perms \
               --exclude '*.zip' --exclude '*.log' \
               --exclude 'All-In-One-WP-Migration-With-Import-master/storage/' \

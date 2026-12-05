@@ -1,30 +1,49 @@
 # CIFEB – site WordPress
 
-Ce dépôt contient les **thèmes** et **plugins** du site [cifeb.net](https://cifeb.net).
+Code, médiathèque et outils de déploiement du site [cifeb.net](https://cifeb.net).
 
-## Ce qui est versionné
+## Mettre le site en ligne : une seule commande
 
-- `wp-content/themes/` et `wp-content/plugins/` (dont le plugin maison `cifeb-home`)
+```powershell
+.\deploy.ps1 "Description de la modification"
+```
 
-Ne sont **pas** dans Git : le cœur WordPress, `wp-config.php` (mots de passe),
-les médias (`wp-content/uploads`), le cache et les sauvegardes.
-La **base de données** (textes des pages, réglages) se transfère avec
-All-in-One WP Migration, pas avec Git.
+| Étape | Ce qui part en ligne | Par où |
+| --- | --- | --- |
+| 1 | Thèmes, plugins, médiathèque (`uploads/2015…2026`, `revslider`) | `git push` → GitHub Actions → rsync SSH |
+| 2 | Réglages WordPress et des plugins (table `wp_options`) | SSH direct, **jamais via GitHub** |
 
-## Déploiement automatique
+Options : `-Simulation` (montre les réglages qui changeraient, sans rien modifier),
+`-SansReglages`, `-ReglagesSeuls`.
 
-Chaque `git push` sur `main` lance `.github/workflows/deploy.yml`, qui :
+## Ce qui n'est jamais envoyé
 
-1. se connecte en SSH à `cifeb1704387@cifeb.net` (port 22) ;
-2. envoie `wp-content/themes` et `wp-content/plugins` avec `rsync`
-   (sans supprimer les fichiers présents seulement sur le serveur) ;
-3. vide le cache WP Fastest Cache.
+- Cœur WordPress, `wp-config.php` (mots de passe de la base).
+- Données personnelles : `uploads/cifeb-inscriptions`, `uploads/cifeb-proforma`,
+  `uploads/masterstudy-uploads`, formulaires, journaux.
+- Réglages propres à chaque environnement ou dangereux à copier (liste dans
+  `deploy/settings-rules.php`) : adresse du site, version de la base, clés de
+  sécurité, tâches planifiées, caches, licences, Solid Security, outils LWS.
+- Contenu des pages, articles, utilisateurs, inscriptions, commandes : ils vivent
+  sur le site en ligne et ne sont jamais écrasés.
 
-Secrets à définir dans GitHub → *Settings → Secrets and variables → Actions* :
+Rien n'est supprimé en ligne : un fichier ou un réglage présent seulement sur le
+serveur est conservé.
 
-| Secret | Contenu |
-| --- | --- |
-| `SSH_PRIVATE_KEY` | clé privée SSH dont la clé publique est ajoutée dans le panel LWS |
-| `DEPLOY_PATH` | dossier du site sur le serveur (celui qui contient `wp-config.php`) |
+## Conversion des adresses
 
-Le déploiement peut aussi être relancé à la main depuis l'onglet **Actions**.
+À l'import, `http://localhost:8085/wordpress-cifeb`, `/wordpress-cifeb/wp-content/`
+et `@localhost` deviennent `https://cifeb.net`, `/wp-content/` et `@cifeb.net`.
+La page « Qui sommes-nous ? » est générée par le shortcode `[cifeb_about]`
+(`wp-content/plugins/cifeb-home/assets/about.html`), qui calcule ses adresses
+lui-même : elle se modifie donc dans le code et part avec `git push`.
+
+## Sauvegardes
+
+Avant chaque import de réglages, les anciennes valeurs sont enregistrées sur le
+serveur dans `/home/cifeb-deploy/sauvegardes/` (hors du site web).
+
+## Configuration (déjà faite)
+
+- Clé SSH `~/.ssh/cifeb_deploy`, clé publique ajoutée dans le panel LWS.
+- Secrets GitHub : `SSH_PRIVATE_KEY`, `DEPLOY_PATH` = `/htdocs`.

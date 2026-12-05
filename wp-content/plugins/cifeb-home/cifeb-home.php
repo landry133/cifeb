@@ -98,6 +98,29 @@ add_action(
 );
 
 /**
+ * [cifeb_about] : contenu de la page « Qui sommes-nous ? » (assets/about.html).
+ * Les adresses sont calculées selon le site (local ou en ligne) :
+ * {{UPLOADS}} = dossier des médias, {{HOME}} = adresse du site.
+ */
+add_shortcode(
+	'cifeb_about',
+	function () {
+		$file = __DIR__ . '/assets/about.html';
+		if ( ! is_readable( $file ) ) {
+			return '';
+		}
+		$uploads = wp_upload_dir( null, false );
+		return strtr(
+			(string) file_get_contents( $file ),
+			array(
+				'{{UPLOADS}}' => untrailingslashit( set_url_scheme( $uploads['baseurl'], 'relative' ) ),
+				'{{HOME}}'    => untrailingslashit( set_url_scheme( home_url(), 'relative' ) ),
+			)
+		);
+	}
+);
+
+/**
  * [cifeb_latest_posts count="4" title="Dernières publications" words="22"]
  */
 add_shortcode(
